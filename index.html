@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MarketOracle — AI Market Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="loading-overlay" id="loader">
+  <div class="loading-logo">MARKET<span>ORACLE</span></div>
+  <div class="loading-bar-wrap"><div class="loading-bar"></div></div>
+  <div class="loading-text" id="load-text">LOADING MARKET DATA...</div>
+</div>
+
+<nav id="navbar">
+  <a href="#" class="nav-logo">MARKET<span>ORACLE</span></a>
+  <ul class="nav-links">
+    <li><a href="#vehicles">Vehicles</a></li>
+    <li><a href="#stocks">Stocks</a></li>
+    <li><a href="#gold">Gold</a></li>
+    <li><a href="#crypto">Crypto</a></li>
+    <li><a href="#predict">Predict</a></li>
+    <li><a href="#dashboard">Dashboard</a></li>
+  </ul>
+  <div class="nav-right">
+    <span class="nav-live"><span class="live-dot"></span>LIVE</span>
+    <button class="nav-cta" onclick="openModal('signup')">Get Free Access</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-orb orb-1"></div>
+  <div class="hero-orb orb-2"></div>
+  <div class="hero-orb orb-3"></div>
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="badge-dot"></span>AI Model Active — 94.7% Prediction Accuracy</div>
+    <h1>THE WORLD'S <span class="c-cyan">SMARTEST</span><br>MARKET <span class="c-gold">ORACLE</span></h1>
+    <p class="hero-sub">Real-time AI predictions across vehicles, stocks, gold, crypto & forex. 50,000+ assets. Institutional-grade intelligence for everyone.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('predict').scrollIntoView({behavior:'smooth'})">Run Free Prediction →</button>
+      <button class="btn-ghost" onclick="document.getElementById('dashboard').scrollIntoView({behavior:'smooth'})">Live Dashboard</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><span class="hstat-num">50K+</span><span class="hstat-label">Assets</span></div>
+      <div class="hstat"><span class="hstat-num">94.7%</span><span class="hstat-label">Accuracy</span></div>
+      <div class="hstat"><span class="hstat-num">240K</span><span class="hstat-label">Users</span></div>
+      <div class="hstat"><span class="hstat-num">15ms</span><span class="hstat-label">Latency</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- LIVE TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-label">LIVE MARKETS</div>
+  <div class="ticker-scroll"><div class="ticker-track" id="ticker-track"></div></div>
+</div>
+
+<!-- VEHICLES SECTION -->
+<section id="vehicles">
+  <div class="section-header">
+    <div class="section-label">// Automotive Intelligence</div>
+    <h2 class="section-title">Vehicle Market<br><span class="c-gold">Predictions</span></h2>
+    <p class="section-desc">Real-time resale value forecasting, demand trends & market analysis for every major automotive brand worldwide.</p>
+  </div>
+
+  <div class="brand-tabs" id="brand-tabs"></div>
+  <div class="cars-grid" id="cars-grid"></div>
+</section>
+
+<!-- STOCKS SECTION -->
+<section id="stocks">
+  <div class="section-header">
+    <div class="section-label">// Global Equities</div>
+    <h2 class="section-title">Stock Market<br><span class="c-cyan">Intelligence</span></h2>
+    <p class="section-desc">AI-powered analysis of 12,000+ stocks across NYSE, NASDAQ, NSE, BSE and 40+ global exchanges.</p>
+  </div>
+
+  <div class="exchange-tabs" id="exchange-tabs"></div>
+  <div class="stocks-table-wrap">
+    <table class="stocks-table" id="stocks-table">
+      <thead>
+        <tr>
+          <th>Company</th><th>Symbol</th><th>Price</th><th>Change</th><th>Volume</th><th>AI Signal</th><th>Prediction</th>
+        </tr>
+      </thead>
+      <tbody id="stocks-tbody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- GOLD & METALS -->
+<section id="gold">
+  <div class="section-header">
+    <div class="section-label">// Precious Metals</div>
+    <h2 class="section-title">Gold & Metals<br><span class="c-gold">Forecast</span></h2>
+    <p class="section-desc">Spot prices, futures, and AI-driven price targets for gold, silver, platinum and palladium.</p>
+  </div>
+  <div class="metals-grid" id="metals-grid"></div>
+</section>
+
+<!-- CRYPTO -->
+<section id="crypto" style="padding-top:0;">
+  <div class="section-header">
+    <div class="section-label">// Digital Assets</div>
+    <h2 class="section-title">Crypto<br><span class="c-purple">Market</span></h2>
+    <p class="section-desc">On-chain data, sentiment analysis & neural network price targets for 500+ cryptocurrencies.</p>
+  </div>
+  <div class="crypto-grid" id="crypto-grid"></div>
+</section>
+
+<!-- AI PREDICTION ENGINE -->
+<section id="predict">
+  <div class="section-header">
+    <div class="section-label">// AI Oracle Engine</div>
+    <h2 class="section-title">Run Your<br><span class="c-cyan">AI Prediction</span></h2>
+    <p class="section-desc">Select any asset. Get an instant AI-generated forecast with confidence score, target price & reasoning.</p>
+  </div>
+
+  <div class="predict-container">
+    <div class="predict-form-panel">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Asset Category</label>
+          <select id="p-category" onchange="updatePredictAssets()">
+            <option value="vehicle">🚗 Vehicles</option>
+            <option value="stock">📈 Stocks</option>
+            <option value="gold">🏅 Precious Metals</option>
+            <option value="crypto">₿ Cryptocurrency</option>
+            <option value="forex">🌐 Forex</option>
+            <option value="energy">🛢️ Energy</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Select Asset</label>
+          <select id="p-asset"></select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Timeframe</label>
+          <select id="p-time">
+            <option>1 Week</option>
+            <option>1 Month</option>
+            <option>3 Months</option>
+            <option>6 Months</option>
+            <option>1 Year</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Investment Amount (₹)</label>
+          <input type="number" id="p-amount" placeholder="e.g. 50000" min="1000">
+        </div>
+      </div>
+      <button class="btn-predict" onclick="runAIPrediction()">
+        <span id="predict-btn-text">⚡ Run AI Prediction</span>
+      </button>
+    </div>
+
+    <div class="predict-result-panel" id="predict-result" style="display:none;">
+      <div class="result-header">
+        <div class="result-asset-name" id="r-asset-name">—</div>
+        <div class="result-signal" id="r-signal-badge">—</div>
+      </div>
+      <div class="result-metrics">
+        <div class="result-metric"><div class="rm-label">Current Price</div><div class="rm-val" id="r-current">—</div></div>
+        <div class="result-metric"><div class="rm-label">Target Price</div><div class="rm-val c-green" id="r-target">—</div></div>
+        <div class="result-metric"><div class="rm-label">Expected Return</div><div class="rm-val" id="r-return">—</div></div>
+        <div class="result-metric"><div class="rm-label">Confidence</div><div class="rm-val c-cyan" id="r-conf">—</div></div>
+      </div>
+      <div class="result-investment" id="r-invest-block" style="display:none;">
+        <div class="ri-label">If you invest <span id="ri-amount">—</span></div>
+        <div class="ri-metrics">
+          <div><span class="ri-sub">Expected Value</span><span class="ri-val c-green" id="ri-expected">—</span></div>
+          <div><span class="ri-sub">Profit/Loss</span><span class="ri-val" id="ri-profit">—</span></div>
+          <div><span class="ri-sub">Break-even by</span><span class="ri-val" id="ri-breakeven">—</span></div>
+        </div>
+      </div>
+      <div class="result-reasoning" id="r-reasoning"></div>
+      <div class="result-risks" id="r-risks"></div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE DASHBOARD -->
+<section id="dashboard">
+  <div class="section-header">
+    <div class="section-label">// Neural Dashboard</div>
+    <h2 class="section-title">Live Market<br><span class="c-green">Dashboard</span></h2>
+  </div>
+  <div class="dashboard-grid">
+    <div class="dash-main">
+      <div class="dash-header-bar">
+        <div class="dash-asset-tabs" id="dash-tabs"></div>
+        <div class="dash-live-badge"><span class="live-dot"></span>LIVE</div>
+      </div>
+      <div class="chart-wrap"><canvas id="mainChart" role="img" aria-label="Live price chart with AI prediction overlay">Price chart</canvas></div>
+    </div>
+    <div class="dash-side">
+      <div class="ai-box">
+        <div class="ai-box-label">▶ AI SIGNAL</div>
+        <div class="ai-asset" id="dash-asset-name">BITCOIN</div>
+        <div class="ai-pred" id="dash-pred">+4.8% — BULLISH</div>
+        <div class="conf-row"><span>Confidence</span><span id="dash-conf-pct">87%</span></div>
+        <div class="conf-bg"><div class="conf-fill" id="dash-conf-bar" style="width:87%"></div></div>
+      </div>
+      <div class="signals-list" id="signals-list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">MARKET<span>ORACLE</span></div>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">API Docs</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="footer-copy">© 2026 MarketOracle. Data for informational purposes only. Not financial advice.</div>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
