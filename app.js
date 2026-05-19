@@ -223,3 +223,127 @@ function openModal(type) {
 function closeModal() {
   document.getElementById("modal-overlay").style.display = "none";
 }
+async function searchProduct() {
+
+    const product = document
+        .getElementById("searchInput")
+        .value;
+
+    if (!product) {
+        alert("Please enter product name");
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            `http://localhost:5000/product/${product}`
+        );
+
+        const data = await response.json();
+
+        document.getElementById("results").innerHTML = `
+            <div style="
+                background:#111;
+                padding:20px;
+                margin-top:20px;
+                border-radius:12px;
+                color:white;
+            ">
+                <h2>${data.product}</h2>
+
+                <p>Amazon: ₹${data.amazon}</p>
+
+                <p>Flipkart: ₹${data.flipkart}</p>
+
+                <p>Croma: ₹${data.croma}</p>
+
+                <p>
+                    Predicted Price:
+                    ₹${data.prediction}
+                </p>
+
+                <p>
+                    Best Platform:
+                    ${data.bestPlatform}
+                </p>
+            </div>
+        `;
+
+    } catch (error) {
+
+        console.log(error);
+
+        alert("Backend connection failed");
+
+    }
+}
+const ctx = document
+    .getElementById("mainChart");
+
+new Chart(ctx, {
+    type: "line",
+
+    data: {
+
+        labels: [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri",
+            "Sat",
+            "Sun"
+        ],
+
+        datasets: [{
+
+            label: "Bitcoin Price",
+
+            data: [
+                94000,
+                95000,
+                97000,
+                96000,
+                99000,
+                101000,
+                103000
+            ],
+
+            borderColor: "#00f5ff",
+
+            borderWidth: 3,
+
+            tension: 0.4
+
+        }]
+    },
+
+    options: {
+
+        responsive: true,
+
+        plugins: {
+            legend: {
+                labels: {
+                    color: "white"
+                }
+            }
+        },
+
+        scales: {
+
+            x: {
+                ticks: {
+                    color: "white"
+                }
+            },
+
+            y: {
+                ticks: {
+                    color: "white"
+                }
+            }
+        }
+    }
+});
