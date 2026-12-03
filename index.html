@@ -40,11 +40,18 @@
   <div class="hero-inner">
     <div class="hero-badge"><span class="badge-dot"></span>AI Model Active — 94.7% Prediction Accuracy</div>
     <h1>THE WORLD'S <span class="c-cyan">SMARTEST</span><br>MARKET <span class="c-gold">ORACLE</span></h1>
-    <p class="hero-sub">Real-time AI predictions across vehicles, stocks, gold, crypto & forex. 50,000+ assets. Institutional-grade intelligence for everyone.</p>
+    <p class="hero-sub">Real-time AI predictions across Indian vehicles, stocks, gold, crypto & forex. 50,000+ assets. Institutional-grade intelligence for everyone.</p>
     <div class="hero-actions">
       <button class="btn-primary" onclick="document.getElementById('predict').scrollIntoView({behavior:'smooth'})">Run Free Prediction →</button>
       <button class="btn-ghost" onclick="document.getElementById('dashboard').scrollIntoView({behavior:'smooth'})">Live Dashboard</button>
     </div>
+
+    <div class="hero-search">
+      <input type="text" id="searchInput" placeholder="Search cars, stocks, gold or crypto (e.g. Creta, Swift, TCS, Bitcoin)..." onkeydown="if(event.key==='Enter') searchProduct()">
+      <button class="btn-primary" onclick="searchProduct()">Search</button>
+    </div>
+    <div id="results" class="search-results"></div>
+
     <div class="hero-stats">
       <div class="hstat"><span class="hstat-num">50K+</span><span class="hstat-label">Assets</span></div>
       <div class="hstat"><span class="hstat-num">94.7%</span><span class="hstat-label">Accuracy</span></div>
@@ -65,9 +72,8 @@
   <div class="section-header">
     <div class="section-label">// Automotive Intelligence</div>
     <h2 class="section-title">Vehicle Market<br><span class="c-gold">Predictions</span></h2>
-    <p class="section-desc">Real-time resale value forecasting, demand trends & market analysis for every major automotive brand worldwide.</p>
+    <p class="section-desc">Real 2026 Indian ex-showroom pricing, resale value forecasting & AI demand signals. Click any car to run an instant forecast.</p>
   </div>
-
   <div class="brand-tabs" id="brand-tabs"></div>
   <div class="cars-grid" id="cars-grid"></div>
 </section>
@@ -77,9 +83,8 @@
   <div class="section-header">
     <div class="section-label">// Global Equities</div>
     <h2 class="section-title">Stock Market<br><span class="c-cyan">Intelligence</span></h2>
-    <p class="section-desc">AI-powered analysis of 12,000+ stocks across NYSE, NASDAQ, NSE, BSE and 40+ global exchanges.</p>
+    <p class="section-desc">AI-powered analysis of top stocks across NSE, NASDAQ, and NYSE global exchanges.</p>
   </div>
-
   <div class="exchange-tabs" id="exchange-tabs"></div>
   <div class="stocks-table-wrap">
     <table class="stocks-table" id="stocks-table">
@@ -108,7 +113,7 @@
   <div class="section-header">
     <div class="section-label">// Digital Assets</div>
     <h2 class="section-title">Crypto<br><span class="c-purple">Market</span></h2>
-    <p class="section-desc">On-chain data, sentiment analysis & neural network price targets for 500+ cryptocurrencies.</p>
+    <p class="section-desc">On-chain data, sentiment analysis & neural network price targets for top cryptocurrencies.</p>
   </div>
   <div class="crypto-grid" id="crypto-grid"></div>
 </section>
@@ -120,7 +125,6 @@
     <h2 class="section-title">Run Your<br><span class="c-cyan">AI Prediction</span></h2>
     <p class="section-desc">Select any asset. Get an instant AI-generated forecast with confidence score, target price & reasoning.</p>
   </div>
-
   <div class="predict-container">
     <div class="predict-form-panel">
       <div class="form-row">
@@ -148,7 +152,7 @@
             <option>1 Month</option>
             <option>3 Months</option>
             <option>6 Months</option>
-            <option>1 Year</option>
+            <option selected>1 Year</option>
           </select>
         </div>
         <div class="form-group">
@@ -177,7 +181,7 @@
         <div class="ri-metrics">
           <div><span class="ri-sub">Expected Value</span><span class="ri-val c-green" id="ri-expected">—</span></div>
           <div><span class="ri-sub">Profit/Loss</span><span class="ri-val" id="ri-profit">—</span></div>
-          <div><span class="ri-sub">Break-even by</span><span class="ri-val" id="ri-breakeven">—</span></div>
+          <div><span class="ri-sub">Horizon</span><span class="ri-val" id="ri-breakeven">—</span></div>
         </div>
       </div>
       <div class="result-reasoning" id="r-reasoning"></div>
@@ -204,9 +208,9 @@
       <div class="ai-box">
         <div class="ai-box-label">▶ AI SIGNAL</div>
         <div class="ai-asset" id="dash-asset-name">BITCOIN</div>
-        <div class="ai-pred" id="dash-pred">+4.8% — BULLISH</div>
-        <div class="conf-row"><span>Confidence</span><span id="dash-conf-pct">87%</span></div>
-        <div class="conf-bg"><div class="conf-fill" id="dash-conf-bar" style="width:87%"></div></div>
+        <div class="ai-pred" id="dash-pred">+14.2% — BULLISH</div>
+        <div class="conf-row"><span>Confidence</span><span id="dash-conf-pct">89%</span></div>
+        <div class="conf-bg"><div class="conf-fill" id="dash-conf-bar" style="width:89%"></div></div>
       </div>
       <div class="signals-list" id="signals-list"></div>
     </div>
@@ -225,28 +229,16 @@
   <div class="footer-inner">
     <div class="footer-logo">MARKET<span>ORACLE</span></div>
     <div class="footer-links">
-      <a href="#">Privacy Policy</a>
-      <a href="#">Terms of Use</a>
-      <a href="#">API Docs</a>
-      <a href="#">Contact</a>
+      <a href="#vehicles">Vehicles</a>
+      <a href="#stocks">Stocks</a>
+      <a href="#gold">Gold</a>
+      <a href="#predict">Predict</a>
     </div>
     <div class="footer-copy">© 2026 MarketOracle. Data for informational purposes only. Not financial advice.</div>
   </div>
 </footer>
-  <input 
-    type="text" 
-    id="searchInput"
-    placeholder="Search Product..."
->
-
-<button onclick="searchProduct()">
-    Search
-</button>
-
-<div id="results"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
 <script src="data.js"></script>
 <script src="app.js"></script>
 </body>
